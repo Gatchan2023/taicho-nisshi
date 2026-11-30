@@ -6,9 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="体調日誌">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
 /* 手帳の配色（青・若草・浅葱）を受け継ぐ。上にタブ、下に入力カード／月の一覧表 */
@@ -191,6 +191,18 @@ body.locked .tabs,body.locked #view-day,body.locked #view-month,body.locked .sav
 .plan input:not([type]),.plan input[id$="-dose"]{font:1rem var(--f-body);padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px;min-width:0}
 .chk{display:flex;flex-wrap:wrap;gap:6px 14px}.chk label{display:flex;align-items:center;gap:6px;min-height:36px}.chk input{width:20px;height:20px}
 .chk .prnchk{flex-basis:100%}
+/* マウスを重ねた欄・入力中の欄をはっきり見せる（パソコン向け。スマホは入力中のみ） */
+.field.fr{border-radius:10px;transition:background .12s}
+.field.fr:focus-within{background:var(--lab2);box-shadow:0 0 0 6px var(--lab2)}
+@media (hover:hover){
+  .field.fr:hover{background:var(--lab2);box-shadow:0 0 0 6px var(--lab2)}
+  select:hover,textarea:hover,.medadd input:hover,.plan input:hover{border-color:var(--blue);background-color:var(--blue-soft)}
+  .seg button:hover:not([aria-pressed="true"]),.seg2 button:hover:not([aria-pressed="true"]),.prn button.btn.ghost:hover,.btn.ghost:hover{border-color:var(--blue);background:var(--blue-soft);color:var(--ink)}
+  .btn:not(.ghost):not(:disabled):hover{filter:brightness(1.12)}
+  .nav>button:hover,.today:hover{border-color:var(--blue);background:var(--blue-soft)}
+  summary:hover{text-decoration:underline}
+  table.m td.click:hover{outline:2px solid var(--blue);outline-offset:-2px}
+}
 .foot{max-width:1100px;margin:16px auto 0;font-size:.8rem;color:var(--sub)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
